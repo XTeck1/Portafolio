@@ -16,6 +16,10 @@ export class HeroComponent implements AfterViewInit {
   // TODO: reemplazar con tu nombre real si difiere
   nombre = 'Daniel';
 
+  // CTA "Ver mis proyectos": oculto hasta que la sección tenga proyectos reales.
+  // Ponlo en true cuando publiques el primero.
+  mostrarCtaProyectos = false;
+
   constructor(private el: ElementRef) {}
 
   ngAfterViewInit() {

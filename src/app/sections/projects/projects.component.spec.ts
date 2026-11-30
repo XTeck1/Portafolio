@@ -21,8 +21,15 @@ describe('ProjectsComponent', () => {
 
   it('should render a card for each project', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    const cards = compiled.querySelectorAll('#proyectos .grid > div');
+    const cards = compiled.querySelectorAll('#proyectos article');
     expect(cards.length).toBe(component.proyectos.length);
     expect(compiled.querySelector('h2')?.textContent).toContain('Proyectos');
+  });
+
+  it('should show the work-in-progress state while there are no projects', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(component.proyectos.length).toBe(0);
+    expect(compiled.querySelector('#proyectos')?.textContent).toContain('En construcción');
+    expect(compiled.querySelectorAll('#proyectos a').length).toBe(0);
   });
 });

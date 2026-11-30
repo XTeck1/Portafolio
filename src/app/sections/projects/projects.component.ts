@@ -4,7 +4,7 @@ interface Proyecto {
   titulo: string;
   descripcion: string;
   tecnologias: string[];
-  enlace: string;
+  enlace?: string;
 }
 
 @Component({
@@ -13,13 +13,8 @@ interface Proyecto {
   templateUrl: './projects.component.html',
 })
 export class ProjectsComponent {
-  // TODO: reemplaza con tus proyectos reales (título, descripción, tecnologías y enlace)
-  proyectos: Proyecto[] = [
-    {
-      titulo: 'Proyecto 1',
-      descripcion: 'Descripción breve del proyecto.',
-      tecnologias: ['Angular', 'TypeScript', 'Node.js'],
-      enlace: '#',
-    },
-  ];
+  // TODO: añade aquí tus proyectos reales. Mientras el array esté vacío la
+  // sección muestra el estado "En construcción" en lugar de cards de ejemplo.
+  // `enlace` es opcional: si un proyecto no tiene demo ni repo, se omite el CTA.
+  proyectos: Proyecto[] = [];
 }
